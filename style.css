@@ -1,0 +1,203 @@
+:root {
+  --bg: #0f1424;
+  --panel: #1a2138;
+  --panel-2: #232c4a;
+  --accent: #4fc3f7;
+  --accent-2: #7c4dff;
+  --text: #e8ecf5;
+  --muted: #9aa6c4;
+  --border: #2c3658;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(1200px 600px at 70% -10%, #1c2540, transparent),
+              linear-gradient(160deg, #0c1020, #131a30);
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.app-header {
+  text-align: center;
+  padding: 24px 16px 8px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 16px;
+}
+
+.tab {
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 10px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: all 0.18s ease;
+}
+
+.tab:hover { color: var(--text); border-color: var(--accent); }
+
+.tab.active {
+  color: #fff;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+}
+
+.layout {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 8px 20px 24px;
+  flex-wrap: wrap;
+}
+
+.canvas-wrap {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+#viewport {
+  width: 800px;
+  height: 500px;
+  max-width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0b1020, #0e1530);
+}
+
+#viewport canvas {
+  display: block;
+  border-radius: 10px;
+}
+
+.hud {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: rgba(10, 14, 28, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+  pointer-events: none;
+  white-space: pre;
+}
+
+.panel {
+  width: 320px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.controls.hidden { display: none; }
+
+.controls h2 {
+  margin: 0 0 14px;
+  font-size: 1.15rem;
+}
+
+.controls label {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.controls label output { color: var(--accent); font-weight: 600; }
+
+.controls input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  margin-top: 6px;
+}
+
+.checkbox {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox input { accent-color: var(--accent); }
+
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button.primary,
+.btn-row button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.92rem;
+  transition: all 0.15s ease;
+}
+
+button.primary {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-row button:hover { transform: translateY(-1px); filter: brightness(1.1); }
+
+.formula {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.app-footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 8px 16px 28px;
+}
+
+@media (max-width: 880px) {
+  canvas { width: 100%; }
+  .panel { width: 100%; max-width: 520px; }
+}
