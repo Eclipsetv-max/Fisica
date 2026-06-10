@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulador de Física Interactivo</title>
+  <title>Simulador de Física 3D</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="app-header">
-    <h1>Simulador de Física</h1>
-    <p class="subtitle">Explora movimiento de proyectiles, péndulo simple y gravedad con colisiones.</p>
+    <h1>Simulador de Física 3D</h1>
+    <p class="subtitle">Proyectil, péndulo y colisiones en 3D con cálculos exactos. Arrastra para rotar la vista.</p>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Simulaciones">
@@ -20,7 +20,7 @@
 
   <main class="layout">
     <section class="canvas-wrap">
-      <canvas id="scene" width="800" height="500" aria-label="Área de simulación"></canvas>
+      <div id="viewport"></div>
       <div class="hud" id="hud"></div>
     </section>
 
@@ -31,11 +31,14 @@
         <label>Velocidad inicial: <output id="p-speed-out">40</output> m/s
           <input type="range" id="p-speed" min="5" max="100" value="40" step="1" />
         </label>
-        <label>Ángulo: <output id="p-angle-out">45</output>°
+        <label>Ángulo de elevación: <output id="p-angle-out">45</output>°
           <input type="range" id="p-angle" min="1" max="89" value="45" step="1" />
         </label>
-        <label>Gravedad: <output id="p-grav-out">9.8</output> m/s²
-          <input type="range" id="p-grav" min="1" max="25" value="9.8" step="0.1" />
+        <label>Ángulo de azimut: <output id="p-azim-out">0</output>°
+          <input type="range" id="p-azim" min="-80" max="80" value="0" step="1" />
+        </label>
+        <label>Gravedad: <output id="p-grav-out">9.81</output> m/s²
+          <input type="range" id="p-grav" min="1" max="25" value="9.81" step="0.01" />
         </label>
         <label class="checkbox">
           <input type="checkbox" id="p-trail" checked /> Mostrar trayectoria
@@ -44,56 +47,58 @@
           <button id="p-launch" class="primary">Lanzar</button>
           <button id="p-reset">Reiniciar</button>
         </div>
-        <p class="formula">Alcance R = v²·sin(2θ) / g &nbsp;·&nbsp; Altura máx H = (v·sinθ)² / (2g)</p>
+        <p class="formula">Exacto: R = v²·sin(2θ)/g · H = (v·sinθ)²/(2g) · T = 2v·sinθ/g</p>
       </div>
 
       <!-- Péndulo -->
       <div class="controls hidden" data-panel="pendulum">
         <h2>Péndulo simple</h2>
-        <label>Longitud: <output id="pe-len-out">200</output> px
-          <input type="range" id="pe-len" min="60" max="320" value="200" step="1" />
+        <label>Longitud: <output id="pe-len-out">1.50</output> m
+          <input type="range" id="pe-len" min="0.30" max="4" value="1.5" step="0.01" />
         </label>
         <label>Ángulo inicial: <output id="pe-angle-out">45</output>°
           <input type="range" id="pe-angle" min="5" max="170" value="45" step="1" />
         </label>
-        <label>Gravedad: <output id="pe-grav-out">9.8</output> m/s²
-          <input type="range" id="pe-grav" min="1" max="25" value="9.8" step="0.1" />
+        <label>Gravedad: <output id="pe-grav-out">9.81</output> m/s²
+          <input type="range" id="pe-grav" min="1" max="25" value="9.81" step="0.01" />
         </label>
-        <label>Amortiguación: <output id="pe-damp-out">0.0</output>
-          <input type="range" id="pe-damp" min="0" max="0.05" value="0" step="0.001" />
+        <label>Amortiguación (b): <output id="pe-damp-out">0.00</output> 1/s
+          <input type="range" id="pe-damp" min="0" max="2" value="0" step="0.01" />
         </label>
         <div class="btn-row">
           <button id="pe-start" class="primary">Iniciar</button>
           <button id="pe-reset">Reiniciar</button>
         </div>
-        <p class="formula">Periodo T ≈ 2π·√(L/g) (oscilaciones pequeñas)</p>
+        <p class="formula">Exacto: T = 4·√(L/g)·K(sin(θ₀/2)) (integral elíptica). RK4 + control de energía.</p>
       </div>
 
       <!-- Gravedad / colisiones -->
       <div class="controls hidden" data-panel="gravity">
         <h2>Gravedad y colisiones</h2>
-        <label>Número de pelotas: <output id="g-count-out">12</output>
-          <input type="range" id="g-count" min="1" max="40" value="12" step="1" />
+        <label>Número de esferas: <output id="g-count-out">10</output>
+          <input type="range" id="g-count" min="1" max="30" value="10" step="1" />
         </label>
-        <label>Gravedad: <output id="g-grav-out">0.4</output>
-          <input type="range" id="g-grav" min="0" max="1.5" value="0.4" step="0.05" />
+        <label>Gravedad: <output id="g-grav-out">9.81</output> m/s²
+          <input type="range" id="g-grav" min="0" max="25" value="9.81" step="0.01" />
         </label>
-        <label>Restitución (rebote): <output id="g-rest-out">0.85</output>
-          <input type="range" id="g-rest" min="0.3" max="1" value="0.85" step="0.01" />
+        <label>Restitución (e): <output id="g-rest-out">1.00</output>
+          <input type="range" id="g-rest" min="0.30" max="1" value="1" step="0.01" />
         </label>
         <div class="btn-row">
           <button id="g-start" class="primary">Iniciar</button>
           <button id="g-reset">Reiniciar</button>
         </div>
-        <p class="formula">Colisiones elásticas con conservación de momento entre pelotas.</p>
+        <p class="formula">Impulso exacto j = −(1+e)(vᵣ·n)/(1/m₁+1/m₂). Con e=1: energía y momento constantes.</p>
       </div>
     </aside>
   </main>
 
   <footer class="app-footer">
-    <span>Hecho con HTML5 Canvas y JavaScript puro — sin dependencias.</span>
+    <span>Three.js + JavaScript. Cálculos: solución analítica, RK4 e impulso con conservación de momento.</span>
   </footer>
 
+  <script src="lib/three.min.js"></script>
+  <script src="lib/OrbitControls.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

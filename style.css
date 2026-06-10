@@ -86,12 +86,18 @@ body {
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
 }
 
-canvas {
-  display: block;
-  background: linear-gradient(180deg, #0b1020, #0e1530);
-  border-radius: 10px;
+#viewport {
+  width: 800px;
+  height: 500px;
   max-width: 100%;
-  height: auto;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0b1020, #0e1530);
+}
+
+#viewport canvas {
+  display: block;
+  border-radius: 10px;
 }
 
 .hud {
