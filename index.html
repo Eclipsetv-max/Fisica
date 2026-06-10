@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Física Interactivo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Simulador de Física</h1>
+    <p class="subtitle">Explora movimiento de proyectiles, péndulo simple y gravedad con colisiones.</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Simulaciones">
+    <button class="tab active" data-sim="projectile" role="tab" aria-selected="true">Proyectil</button>
+    <button class="tab" data-sim="pendulum" role="tab" aria-selected="false">Péndulo</button>
+    <button class="tab" data-sim="gravity" role="tab" aria-selected="false">Gravedad y colisiones</button>
+  </nav>
+
+  <main class="layout">
+    <section class="canvas-wrap">
+      <canvas id="scene" width="800" height="500" aria-label="Área de simulación"></canvas>
+      <div class="hud" id="hud"></div>
+    </section>
+
+    <aside class="panel">
+      <!-- Proyectil -->
+      <div class="controls" data-panel="projectile">
+        <h2>Movimiento de proyectil</h2>
+        <label>Velocidad inicial: <output id="p-speed-out">40</output> m/s
+          <input type="range" id="p-speed" min="5" max="100" value="40" step="1" />
+        </label>
+        <label>Ángulo: <output id="p-angle-out">45</output>°
+          <input type="range" id="p-angle" min="1" max="89" value="45" step="1" />
+        </label>
+        <label>Gravedad: <output id="p-grav-out">9.8</output> m/s²
+          <input type="range" id="p-grav" min="1" max="25" value="9.8" step="0.1" />
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="p-trail" checked /> Mostrar trayectoria
+        </label>
+        <div class="btn-row">
+          <button id="p-launch" class="primary">Lanzar</button>
+          <button id="p-reset">Reiniciar</button>
+        </div>
+        <p class="formula">Alcance R = v²·sin(2θ) / g &nbsp;·&nbsp; Altura máx H = (v·sinθ)² / (2g)</p>
+      </div>
+
+      <!-- Péndulo -->
+      <div class="controls hidden" data-panel="pendulum">
+        <h2>Péndulo simple</h2>
+        <label>Longitud: <output id="pe-len-out">200</output> px
+          <input type="range" id="pe-len" min="60" max="320" value="200" step="1" />
+        </label>
+        <label>Ángulo inicial: <output id="pe-angle-out">45</output>°
+          <input type="range" id="pe-angle" min="5" max="170" value="45" step="1" />
+        </label>
+        <label>Gravedad: <output id="pe-grav-out">9.8</output> m/s²
+          <input type="range" id="pe-grav" min="1" max="25" value="9.8" step="0.1" />
+        </label>
+        <label>Amortiguación: <output id="pe-damp-out">0.0</output>
+          <input type="range" id="pe-damp" min="0" max="0.05" value="0" step="0.001" />
+        </label>
+        <div class="btn-row">
+          <button id="pe-start" class="primary">Iniciar</button>
+          <button id="pe-reset">Reiniciar</button>
+        </div>
+        <p class="formula">Periodo T ≈ 2π·√(L/g) (oscilaciones pequeñas)</p>
+      </div>
+
+      <!-- Gravedad / colisiones -->
+      <div class="controls hidden" data-panel="gravity">
+        <h2>Gravedad y colisiones</h2>
+        <label>Número de pelotas: <output id="g-count-out">12</output>
+          <input type="range" id="g-count" min="1" max="40" value="12" step="1" />
+        </label>
+        <label>Gravedad: <output id="g-grav-out">0.4</output>
+          <input type="range" id="g-grav" min="0" max="1.5" value="0.4" step="0.05" />
+        </label>
+        <label>Restitución (rebote): <output id="g-rest-out">0.85</output>
+          <input type="range" id="g-rest" min="0.3" max="1" value="0.85" step="0.01" />
+        </label>
+        <div class="btn-row">
+          <button id="g-start" class="primary">Iniciar</button>
+          <button id="g-reset">Reiniciar</button>
+        </div>
+        <p class="formula">Colisiones elásticas con conservación de momento entre pelotas.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="app-footer">
+    <span>Hecho con HTML5 Canvas y JavaScript puro — sin dependencias.</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
